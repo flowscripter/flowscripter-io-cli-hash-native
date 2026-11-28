@@ -1,10 +1,11 @@
 # flowscripter-io-cli-hash-native
 
-[![version](https://img.shields.io/github/v/release/flowscripter/flowscripter-io-cli-hash-native?sort=semver)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/releases)
-[![build](https://img.shields.io/github/actions/workflow/status/flowscripter/flowscripter-io-cli-hash-native/release-bun-rust-library.yml)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml)
-[![docs](https://img.shields.io/badge/docs-API-blue)](https://flowscripter.github.io/flowscripter-io-cli-hash-native/index.html)
+[![version](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/version.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/releases)
+[![build](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml)
+[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml?query=branch%3Amain)
+[![docs](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/docs.svg)](https://flowscripter.github.io/flowscripter-io-cli-hash-native/index.html)
 [![rust doc](https://img.shields.io/docsrs/flowscripter_io_cli_hash_native)](https://docs.rs/flowscripter_io_cli_hash_native)
-[![license: MIT](https://img.shields.io/github/license/flowscripter/flowscripter-io-cli-hash-native)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/blob/main/LICENSE)
+[![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/blob/main/LICENSE)
 
 > Rust-backed sha256 hasher for flowscripter-io-cli, exposed via Bun FFI.
 
