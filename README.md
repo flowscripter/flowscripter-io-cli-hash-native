@@ -1,8 +1,8 @@
 # flowscripter-io-cli-hash-native
 
 [![version](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/version.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/releases)
-[![build](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml)
-[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml?query=branch%3Amain)
+[![build](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml/badge.svg?branch=main)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/actions/workflows/release-bun-rust-library.yml?query=branch%3Amain+is%3Asuccess)
+[![coverage](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/coverage.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/blob/badges/coverage.md)
 [![docs](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/docs.svg)](https://flowscripter.github.io/flowscripter-io-cli-hash-native/index.html)
 [![rust doc](https://img.shields.io/docsrs/flowscripter_io_cli_hash_native)](https://docs.rs/flowscripter_io_cli_hash_native)
 [![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/blob/main/LICENSE)
