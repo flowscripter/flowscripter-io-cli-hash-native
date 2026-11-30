@@ -7,7 +7,7 @@
 [![rust doc](https://img.shields.io/docsrs/flowscripter_io_cli_hash_native)](https://docs.rs/flowscripter_io_cli_hash_native)
 [![license](https://raw.githubusercontent.com/flowscripter/flowscripter-io-cli-hash-native/badges/license.svg)](https://github.com/flowscripter/flowscripter-io-cli-hash-native/blob/main/LICENSE)
 
-> Rust-backed sha256 hasher for flowscripter-io-cli, exposed via Bun FFI.
+> Rust-backed sha256 hasher for [flowscripter-io-cli](https://github.com/flowscripter/flowscripter-io-cli), exposed via Bun FFI
 
 ## Bun Module Usage
 
