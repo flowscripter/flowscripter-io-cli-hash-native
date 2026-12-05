@@ -1,5 +1,6 @@
 import { dlopen, FFIType, ptr, type Pointer } from "bun:ffi";
-import { getLibPath } from "./lib-path.ts";
+import { loadLibrary } from "@flowscripter/bun-ffi-loader";
+import { buildLoaderOptions } from "./loader-options.ts";
 
 const SYMBOLS = {
   hasher_init: {
@@ -19,23 +20,17 @@ const SYMBOLS = {
 type NativeSymbols = ReturnType<typeof dlopen<typeof SYMBOLS>>["symbols"];
 
 let symbols: NativeSymbols | undefined;
-let initPromise: Promise<void> | undefined;
 
 /**
- * Resolve, download (if needed), verify and load the native library.
+ * Resolve, download (if needed), verify and load the native library with
+ * `@flowscripter/bun-ffi-loader`.
  *
  * Must be awaited before using {@link Sha256Hasher}. Safe to call repeatedly; the library is
  * loaded once. Rejects if the library cannot be obtained or fails checksum verification.
  */
-export function initNativeLib(): Promise<void> {
-  initPromise ??= (async () => {
-    const libPath = await getLibPath("flowscripter_io_cli_hash_native");
-    symbols = dlopen(libPath, SYMBOLS).symbols;
-  })().catch((e) => {
-    initPromise = undefined;
-    throw e;
-  });
-  return initPromise;
+export async function initNativeLib(): Promise<void> {
+  symbols ??= (await loadLibrary("flowscripter_io_cli_hash_native", SYMBOLS, buildLoaderOptions()))
+    .symbols;
 }
 
 export const DIGEST_LENGTH = 32;
