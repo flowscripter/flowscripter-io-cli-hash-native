@@ -4,7 +4,7 @@ import { mkdtemp, readdir } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { DIGEST_LENGTH, initNativeLib, Sha256Hasher } from "../src/lib.ts";
-import { DEV_BUILD_ENV_VAR } from "../src/lib-path.ts";
+import { DEV_BUILD_ENV_VAR } from "../src/loader-options.ts";
 
 beforeAll(async () => {
   process.env[DEV_BUILD_ENV_VAR] = "1";
