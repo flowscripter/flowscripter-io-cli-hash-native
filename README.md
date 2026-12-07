@@ -27,6 +27,12 @@ hasher.update(new TextEncoder().encode("hello"));
 const digest = hasher.final();
 ```
 
+`initNativeLib()` installs the native library into `~/.flowscripter/lib` by default. Pass `installDir` to use another folder, for example when the package is compiled into an executable (`bun build --compile`), where the package's own folder is virtual:
+
+```typescript
+await initNativeLib({ installDir: "/home/me/.my-cli/lib" });
+```
+
 ## Development
 
 Install dependencies:
@@ -43,7 +49,7 @@ Test:
 
 `cargo build --release && FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1 bun test`
 
-By default the native library is loaded from `~/.flowscripter/lib` (downloaded from the release if missing or if it does not match its checksum). Setting `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1` makes the package prefer its own `target/release` build instead (passed to the loader as `releaseDir`; without the variable `releaseDir` is `null`).
+By default the native library is loaded from `~/.flowscripter/lib`, or the `installDir` passed to `initNativeLib()` (downloaded from the release if missing or if it does not match its checksum). Setting `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1` makes the package prefer its own `target/release` build instead (passed to the loader as `releaseDir`; without the variable `releaseDir` is `null`).
 
 Format:
 
@@ -65,7 +71,7 @@ Generate HTML API Documentation:
 
 Importing the package has no side effects. `initNativeLib()` must be awaited before the first `Sha256Hasher` is created: it finds, downloads, verifies and opens the native library once, using `loadLibrary` from [@flowscripter/bun-ffi-loader](https://github.com/flowscripter/bun-ffi-loader) with `verifySha256: true` and the release URL in `package.json`'s `ffiLibBaseUri`.
 
-Each release publishes a `<library file>.shasum` (SHA-256) sibling asset for every native library. The loader checks a download against that checksum before renaming it into `~/.flowscripter/lib` along with its `.shasum`. An installed library is checked against its `.shasum` before it is used (the loader skips the rehash while the file's stat matches its `.verified` stamp), and one that fails is downloaded again. `initNativeLib()` rejects with the loader's `LibraryNotFoundError` if the library cannot be obtained or a download fails verification.
+Each release publishes a `<library file>.shasum` (SHA-256) sibling asset for every native library. The loader checks a download against that checksum before renaming it into the install folder (`installDir`, default `~/.flowscripter/lib`) along with its `.shasum`. An installed library is checked against its `.shasum` before it is used (the loader skips the rehash while the file's stat matches its `.verified` stamp), and one that fails is downloaded again. `initNativeLib()` rejects with the loader's `LibraryNotFoundError` if the library cannot be obtained or a download fails verification.
 
 `update()` accepts a JS-owned `Uint8Array` and passes a raw pointer straight into the synchronous Rust call using `bun:ffi`'s `ptr()` - no further copy is made once the bytes are in JS memory.
 
