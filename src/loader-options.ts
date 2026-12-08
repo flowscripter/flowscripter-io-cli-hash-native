@@ -6,11 +6,22 @@ export const DEV_BUILD_ENV_VAR = "FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD";
 
 const PACKAGE_ROOT = path.resolve(import.meta.dirname, "..");
 
+/** Options for `initNativeLib`. */
+export interface InitNativeLibOptions {
+  /**
+   * Folder the native library is installed into and downloaded to. Defaults to the loader's
+   * default, `~/.flowscripter/lib`.
+   */
+  installDir?: string;
+}
+
 /**
- * Options for `loadLibrary`: download from this release with sha256 verification, and use the
- * package's own `target/release` build only when `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1`.
+ * Options for `loadLibrary`: download from this release with sha256 verification into
+ * `installDir` when given, and use the package's own `target/release` build only when
+ * `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1`.
  */
 export function buildLoaderOptions(
+  options: InitNativeLibOptions = {},
   env: Record<string, string | undefined> = process.env,
   packageRoot: string = PACKAGE_ROOT,
 ): LoadLibraryOptions {
@@ -18,5 +29,6 @@ export function buildLoaderOptions(
     baseUri: packageJson.ffiLibBaseUri,
     releaseDir: env[DEV_BUILD_ENV_VAR] === "1" ? path.join(packageRoot, "target", "release") : null,
     verifySha256: true,
+    ...(options.installDir === undefined ? {} : { installDir: options.installDir }),
   };
 }

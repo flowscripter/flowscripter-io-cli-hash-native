@@ -1,6 +1,8 @@
 import { dlopen, FFIType, ptr, type Pointer } from "bun:ffi";
 import { loadLibrary } from "@flowscripter/bun-ffi-loader";
-import { buildLoaderOptions } from "./loader-options.ts";
+import { buildLoaderOptions, type InitNativeLibOptions } from "./loader-options.ts";
+
+export type { InitNativeLibOptions } from "./loader-options.ts";
 
 const SYMBOLS = {
   hasher_init: {
@@ -26,11 +28,17 @@ let symbols: NativeSymbols | undefined;
  * `@flowscripter/bun-ffi-loader`.
  *
  * Must be awaited before using {@link Sha256Hasher}. Safe to call repeatedly; the library is
- * loaded once. Rejects if the library cannot be obtained or fails checksum verification.
+ * loaded once, and options passed to later calls are ignored. Rejects if the library cannot be
+ * obtained or fails checksum verification.
+ *
+ * Pass `installDir` when the package is compiled into an executable: there `import.meta.dir` is
+ * a virtual folder, so the host has to say where the library belongs. Without it the library
+ * goes to `~/.flowscripter/lib`.
  */
-export async function initNativeLib(): Promise<void> {
-  symbols ??= (await loadLibrary("flowscripter_io_cli_hash_native", SYMBOLS, buildLoaderOptions()))
-    .symbols;
+export async function initNativeLib(options: InitNativeLibOptions = {}): Promise<void> {
+  symbols ??= (
+    await loadLibrary("flowscripter_io_cli_hash_native", SYMBOLS, buildLoaderOptions(options))
+  ).symbols;
 }
 
 export const DIGEST_LENGTH = 32;
