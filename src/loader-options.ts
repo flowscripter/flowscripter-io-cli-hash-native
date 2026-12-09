@@ -16,8 +16,9 @@ export interface InitNativeLibOptions {
 }
 
 /**
- * Options for `loadLibrary`: download from this release with sha256 verification into
- * `installDir` when given, and use the package's own `target/release` build only when
+ * Options for `loadLibrary`: download from this release with sha256 verification into the
+ * folder for this package version under `installDir` when given, check the installed copy's
+ * `version()` against the package version, and use the package's own `target/release` build only when
  * `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1`.
  */
 export function buildLoaderOptions(
@@ -29,6 +30,7 @@ export function buildLoaderOptions(
     baseUri: packageJson.ffiLibBaseUri,
     releaseDir: env[DEV_BUILD_ENV_VAR] === "1" ? path.join(packageRoot, "target", "release") : null,
     verifySha256: true,
+    version: packageJson.version,
     ...(options.installDir === undefined ? {} : { installDir: options.installDir }),
   };
 }

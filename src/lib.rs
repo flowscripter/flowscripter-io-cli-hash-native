@@ -7,6 +7,8 @@
 //! memory, `final` copies out the (small, 32-byte) digest and frees the
 //! context.
 
+use std::ffi::c_char;
+
 use sha2::{Digest, Sha256};
 
 pub const DIGEST_LENGTH: usize = 32;
@@ -65,9 +67,25 @@ pub unsafe extern "C" fn hasher_final(ctx: *mut HasherContext, out: *mut u8) {
     }
 }
 
+/// Returns this library's crate version as a static NUL-terminated string.
+///
+/// `@flowscripter/bun-ffi-loader` calls it to check that an installed copy matches the
+/// package version the TypeScript bindings expect.
+#[no_mangle]
+pub extern "C" fn version() -> *const c_char {
+    concat!(env!("CARGO_PKG_VERSION"), "\0").as_ptr().cast()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::ffi::CStr;
+
+    #[test]
+    fn version_returns_crate_version() {
+        let version = unsafe { CStr::from_ptr(version()) };
+        assert_eq!(env!("CARGO_PKG_VERSION"), version.to_str().unwrap());
+    }
 
     #[test]
     fn hashes_known_vector() {
