@@ -11,6 +11,10 @@ describe("buildLoaderOptions", () => {
     expect(options.verifySha256).toBe(true);
   });
 
+  test("expects the package version", () => {
+    expect(buildLoaderOptions({}, {}).version).toBe(packageJson.version);
+  });
+
   test("skips the release build by default", () => {
     expect(buildLoaderOptions({}, {}).releaseDir).toBeNull();
   });
