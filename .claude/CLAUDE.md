@@ -17,3 +17,7 @@ Rust `cdylib` sha256 hasher exposed to Bun via `bun:ffi`. Project type: Bun + Ru
 - `cargo test`, `cargo fmt -- --check`, `cargo clippy`
 - `bunx tsc --noEmit`, `bunx oxlint index.ts src/ tests/`, `bunx oxfmt --check`
 - Running without the env var downloads from the release in `ffiLibBaseUri`; a release with no native assets makes that fail with `LibraryNotFoundError`.
+
+## README API Doc Links
+
+- Exported names in `README.md` prose link to typedoc (TS) or docs.rs (Rust). After `bunx typedoc index.ts` and `cargo doc --no-deps`, run `python3 -I ~/projects/flowscripter/.github/actions/api-doc-links/api_doc_links.py --fix` from the repo root (see the API Doc Links section of the `.github` README). `version` is opted out in `README.md`: there it means the `package.json` field, not the Rust `version()` function.
