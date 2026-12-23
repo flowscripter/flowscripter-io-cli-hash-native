@@ -41,7 +41,8 @@ function toHex(bytes: Uint8Array): string {
     .join("");
 }
 
-const SHA256_OF_HELLO = "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824";
+const SHA256_OF_HELLO =
+  "2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824";
 
 describe("Sha256Hasher", () => {
   test("matches the known sha256 digest of a single update", () => {
@@ -63,7 +64,9 @@ describe("Sha256Hasher", () => {
   test("matches for an empty input", () => {
     const hasher = new Sha256Hasher();
     const digest = hasher.final();
-    expect(toHex(digest)).toBe("e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855");
+    expect(toHex(digest)).toBe(
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    );
   });
 
   test("throws if used after final()", () => {

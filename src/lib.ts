@@ -1,6 +1,9 @@
 import { dlopen, FFIType, ptr, type Pointer } from "bun:ffi";
 import { loadLibrary } from "@flowscripter/bun-ffi-loader";
-import { buildLoaderOptions, type InitNativeLibOptions } from "./loader-options.ts";
+import {
+  buildLoaderOptions,
+  type InitNativeLibOptions,
+} from "./loader-options.ts";
 
 export type { InitNativeLibOptions } from "./loader-options.ts";
 
@@ -35,9 +38,15 @@ let symbols: NativeSymbols | undefined;
  * a virtual folder, so the host has to say where the library belongs. Without it the library
  * goes to `~/.flowscripter/lib`.
  */
-export async function initNativeLib(options: InitNativeLibOptions = {}): Promise<void> {
+export async function initNativeLib(
+  options: InitNativeLibOptions = {},
+): Promise<void> {
   symbols ??= (
-    await loadLibrary("flowscripter_io_cli_hash_native", SYMBOLS, buildLoaderOptions(options))
+    await loadLibrary(
+      "flowscripter_io_cli_hash_native",
+      SYMBOLS,
+      buildLoaderOptions(options),
+    )
   ).symbols;
 }
 
@@ -85,7 +94,11 @@ export class Sha256Hasher {
     if (this.#finalized) {
       throw new Error("Hasher has already been finalized");
     }
-    this.#symbols.hasher_update(this.#ctx, dataPtr as unknown as Pointer, BigInt(length));
+    this.#symbols.hasher_update(
+      this.#ctx,
+      dataPtr as unknown as Pointer,
+      BigInt(length),
+    );
   }
 
   /** Finalizes the hash and returns the digest. The hasher cannot be reused after this. */

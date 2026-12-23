@@ -28,9 +28,14 @@ export function buildLoaderOptions(
 ): LoadLibraryOptions {
   return {
     baseUri: packageJson.ffiLibBaseUri,
-    releaseDir: env[DEV_BUILD_ENV_VAR] === "1" ? path.join(packageRoot, "target", "release") : null,
+    releaseDir:
+      env[DEV_BUILD_ENV_VAR] === "1"
+        ? path.join(packageRoot, "target", "release")
+        : null,
     verifySha256: true,
     version: packageJson.version,
-    ...(options.installDir === undefined ? {} : { installDir: options.installDir }),
+    ...(options.installDir === undefined
+      ? {}
+      : { installDir: options.installDir }),
   };
 }

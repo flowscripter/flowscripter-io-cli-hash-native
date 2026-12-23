@@ -15,7 +15,7 @@ Rust `cdylib` sha256 hasher exposed to Bun via `bun:ffi`. Project type: Bun + Ru
 
 - `cargo build --release && FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1 bun test`
 - `cargo test`, `cargo fmt -- --check`, `cargo clippy`
-- `bunx tsc --noEmit`, `bunx oxlint index.ts src/ tests/`, `bunx oxfmt --check`
+- `bunx tsc --noEmit`, `bun lint --max-warnings=0 index.ts src/ tests/`, `bun fmt --check` (and `cargo fmt -- --check`)
 - Running without the env var downloads from the release in `ffiLibBaseUri`; a release with no native assets makes that fail with `LibraryNotFoundError`.
 
 ## README API Doc Links
