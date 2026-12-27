@@ -16,8 +16,10 @@ export interface InitNativeLibOptions {
 }
 
 /**
- * Options for `loadLibrary`: download from this release with sha256 verification into the
- * folder for this package version under `installDir` when given, check the installed copy's
+ * Options for `loadLibrary`: download from this release, verifying the library against its
+ * Sigstore provenance bundle (signed by the org's `release-bun-rust-library.yml` workflow for
+ * this repository), into the folder for this package version under `installDir` when given,
+ * check the installed copy against the attested sha256 and its
  * `version()` against the package version, and use the package's own `target/release` build only when
  * `FLOWSCRIPTER_HASH_NATIVE_DEV_BUILD=1`.
  */
@@ -32,7 +34,11 @@ export function buildLoaderOptions(
       env[DEV_BUILD_ENV_VAR] === "1"
         ? path.join(packageRoot, "target", "release")
         : null,
-    verifySha256: true,
+    verifyProvenance: {
+      repository: "flowscripter/flowscripter-io-cli-hash-native",
+      workflow:
+        "flowscripter/.github/.github/workflows/release-bun-rust-library.yml",
+    },
     version: packageJson.version,
     ...(options.installDir === undefined
       ? {}
