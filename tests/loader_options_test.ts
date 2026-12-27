@@ -8,10 +8,15 @@ import {
 } from "../src/loader-options.ts";
 
 describe("buildLoaderOptions", () => {
-  test("downloads from this release with sha256 verification", () => {
+  test("downloads from this release with provenance verification", () => {
     const options = buildLoaderOptions({}, {});
     expect(options.baseUri).toBe(packageJson.ffiLibBaseUri);
-    expect(options.verifySha256).toBe(true);
+    expect(options.verifyProvenance).toEqual({
+      repository: "flowscripter/flowscripter-io-cli-hash-native",
+      workflow:
+        "flowscripter/.github/.github/workflows/release-bun-rust-library.yml",
+    });
+    expect("verifySha256" in options).toBe(false);
   });
 
   test("expects the package version", () => {
